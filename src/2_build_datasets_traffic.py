@@ -14,7 +14,7 @@ import sys
 WINDOW_SIZE = 60   # 60초짜리 윈도우
 STEP = 1          # 1초씩 밀면서 샘플 생성
 # 기본적으로 이 스크립트 파일과 같은 폴더 안의 `processed_testbed`를 사용합니다.
-PROCESSED_DIR = Path(__file__).parent.parent / "data" / "processed" / "processed_testbed"  # 네가 만든 CSV 폴더 경로
+PROCESSED_DIR = Path(__file__).parent.parent / "data" / "processed" / "processed_testbed"  # 전처리된 CSV 폴더 경로
 
 
 # =========================
@@ -176,7 +176,7 @@ if __name__ == "__main__":
     # 3) 시퀀스 데이터셋 생성 (트래픽만 feature)
     FEATURE_COLS = traffic_cols
     X_seq, y_seq, meta_seq = make_sequence_dataset(full_df, FEATURE_COLS)
-    print("시퀀스 데이터셋 X_seq shape:", X_seq.shape)   # (N, 60, 4)
+    print("시퀀스 데이터셋 X_seq shape:", X_seq.shape)   # (N, WINDOW_SIZE, num_features)
     print("시퀀스 라벨 y_seq shape:", y_seq.shape)      # (N,)
 
     # Train / Val 분할 (여기서는 단순 랜덤 split, 나중에 세션 기반 split도 가능)
@@ -198,7 +198,7 @@ if __name__ == "__main__":
     print("Macro F1:", f1_mk)
     print("Confusion Matrix:\n", cm_mk)
 
-    # 5) 원하면 npz로 저장해서 나중에 모델 학습 때 바로 로드
+    # 5) 학습 스크립트 입력용 npz 파일 저장
     out_path = Path(__file__).parent.parent / "data" / "processed" / "traffic_only_seq_dataset.npz"
     np.savez(
         str(out_path),

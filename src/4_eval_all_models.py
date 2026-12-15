@@ -360,7 +360,7 @@ if __name__ == "__main__":
     yv_r_pred_rf = rf_r.predict(Xv_r_flat)
     rf_r_acc, rf_r_f1, rf_r_cm = print_result("RandomForest (RRC+traffic)", yv_r, yv_r_pred_rf)
 
-    # 6) 전체 성능 요약 표 + 그림(이미 네가 쓰던 방식 유지)
+    # 6) 전체 성능 요약 표 및 그래프 출력
     summary = [
         ("Markov",       "RRC-only",     markov_acc, markov_f1),
         ("LSTM",         "traffic",      lstm_t_acc, lstm_t_f1),
